@@ -9,7 +9,7 @@
 ```
 .claude-plugin/marketplace.json   마켓플레이스 (seongho, diagram-design)
 dev-pipeline/                     플러그인 seongho
-  skills/   dev-pipeline(오케스트레이터) interview spec plan test-design implement verify git-commit-rules
+  skills/   dev-pipeline(오케스트레이터) interview spec plan test-design implement verify postmortem git-commit-rules
   agents/   backend-dev frontend-dev test-dev e2e-dev test-runner e2e-runner
   hooks/    hooks.json (SessionStart: 커밋용 세션 ID 준비)
 scripts/validate.sh               릴리스 전 검증
@@ -24,6 +24,7 @@ scripts/validate.sh               릴리스 전 검증
 | `test-design` | 구현 전에 스펙 항목을 테스트 골격(describe/it 서술 + given/when/then 주석)으로 먼저 고정한다. 기계 검사, 새 reviewer의 적대적 검토, mock 경계의 사람 확정을 거쳐 동결한다. 동결된 골자는 스펙이 바뀔 때만 바뀐다 |
 | `implement` | Task를 작업 지시로 조립해 에이전트에 위임·취합하고 Task 상태를 갱신한다 (의존 순서, 병렬, 충돌 확인). 작업 지시는 위임할 때 만들고 저장하지 않는다 |
 | `verify` | 읽기 전용 적대적 스펙 대조. 구현을 신뢰하지 않고 코드와 테스트 assertion에서 깨뜨릴 방법을 먼저 찾는다. 아무것도 실행하지 않고, 테스트 근거(assertion·skip·mock)와 골자 digest를 검사한다 |
+| `postmortem` | 문제가 발생한 뒤 커밋의 `Session` 트레일러와 당시 코드·스펙·계획·검증 근거를 새 `general-purpose` 에이전트가 분석해 원인·놓친 단계·개선안을 부검 보고서로 저장한다. 수정·revert·커밋은 하지 않는다 |
 | `git-commit-rules` | 커밋 메시지를 쓰고 스크립트로 현재 세션의 `Session: claude:<id>` 트레일러를 삽입·검증해 커밋한다. 세션 ID가 없으면 커밋을 차단한다. 부검이 커밋에서 세션 기록으로 거슬러 올라가는 데 쓴다 |
 
 | 에이전트 | 역할 |
@@ -68,7 +69,7 @@ scripts/validate.sh               릴리스 전 검증
 ```
 /seongho:dev-pipeline <구현하려는 기능 한 줄>
 ```
-특정 단계부터 시작하려면 요청에 적는다 (예: "스펙은 있으니 4단계 계획부터"). 각 스킬은 단독 호출도 가능하다 (`/seongho:interview`, `/seongho:spec <기능>`, `/seongho:plan <스펙 경로>`, `/seongho:test-design <계획 파일 경로>`, `/seongho:implement <계획 파일 경로>`, `/seongho:verify <스펙 경로> [계획 파일 경로]`, `/seongho:git-commit-rules`).
+특정 단계부터 시작하려면 요청에 적는다 (예: "스펙은 있으니 4단계 계획부터"). 각 스킬은 단독 호출도 가능하다 (`/seongho:interview`, `/seongho:spec <기능>`, `/seongho:plan <스펙 경로>`, `/seongho:test-design <계획 파일 경로>`, `/seongho:implement <계획 파일 경로>`, `/seongho:verify <스펙 경로> [계획 파일 경로]`, `/seongho:postmortem [문제 현상]`, `/seongho:git-commit-rules`).
 
 ## 설계 원칙
 

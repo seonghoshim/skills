@@ -48,7 +48,7 @@ disable-model-invocation: true
 | 단위·통합 테스트·정합성 명령 실행 | `test-runner` (실행 전용) | 7 |
 | E2E·브라우저 시나리오 실행 | `e2e-runner` (실행 전용) | 7 |
 | 커밋 메시지·세션 기록 | `seongho:git-commit-rules` 스킬 (부모가 실행) | 9 |
-| 부검 | 새 `general-purpose` 에이전트 | 10 |
+| 부검 | `seongho:postmortem` 스킬 + 새 `general-purpose` 에이전트 | 10 |
 
 ## 스킬·에이전트 관계
 
@@ -80,7 +80,8 @@ seongho:implement
   ↓
 사용자 최종 승인 → 스펙 상태 완료 반영 → 커밋
   ↓ 문제가 발생한 경우
-새 general-purpose (부검)
+seongho:postmortem
+  ├─ 새 general-purpose            [독립 분석, 읽기 전용]
   └─ 부모 → 보고서 저장·사용자 개선안 검토
   ↓ 개선안 승인
 필요한 기준 갱신 (2~5단계) → 수정·검증·승인·커밋 (6~9단계)
@@ -139,7 +140,7 @@ seongho:implement
 - Skill 도구로 `seongho:git-commit-rules`를 호출해 메시지 작성과 `Session` 트레일러가 붙은 커밋까지 진행한다. 세션 ID를 확보하지 못해 스크립트가 차단하면 커밋하지 않고 사용자에게 알린다.
 
 ## 10단계: 부검 (문제가 발생했을 때만)
-- 배포 이후나 검증 이후 문제가 발견됐을 때만 실행한다. 절차는 [부검](references/postmortem.md)을 읽고 따른다. 부검 후 수정본의 최종 검토·커밋까지 이 단계에 포함된다.
+- 배포 이후나 검증 이후 문제가 발견됐을 때만 실행한다. Skill 도구로 `seongho:postmortem`을 호출해 분석과 보고서 저장까지 진행한다. 개선안 승인 뒤의 수정·재검증·최종 검토·커밋은 [부검 후 수정](references/postmortem.md)을 읽고 따른다.
 
 ---
 
@@ -150,5 +151,5 @@ seongho:implement
     → implement [backend-dev → frontend-dev | test-dev · e2e-dev 본문 채우기(작성 전용)]
     → 독립 검증 [새 general-purpose + verify(스펙 대조·골격 동결 확인) | test-runner(테스트·정합성 실행) | e2e-runner(E2E 실행)] → 부모가 항목별 취합  ←── 실패 시 원 구현 에이전트로 루프
     → 사용자 검토 → 커밋(git-commit-rules: Session 트레일러)
-    → (문제 시) revert → 부검(general-purpose) → 스킬·에이전트 개선 → 수정 → 재검증 → 최종 검토 → 커밋
+    → (문제 시) revert → postmortem(general-purpose) → 스킬·에이전트 개선 → 수정 → 재검증 → 최종 검토 → 커밋
 ```

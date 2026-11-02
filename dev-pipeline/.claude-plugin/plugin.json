@@ -1,6 +1,6 @@
 {
   "name": "seongho",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "기능 개발 수명주기(인터뷰, 스펙, 계획, 테스트 설계, 구현, 적대적 검증, 부검)를 오케스트레이션하는 스킬과 에이전트 모음.",
   "author": {
     "name": "Seongho"
