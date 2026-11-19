@@ -1,6 +1,6 @@
 # skills
 
-기능 개발 수명주기를 오케스트레이션하는 Claude Code 스킬·에이전트 모음. 요청 접수 → 인터뷰 → 스펙 → 계획 → 테스트 설계(골격 동결) → 멀티 에이전트 구현 → 적대적 검증 → 사용자 검토 → 커밋 → (문제 시) 부검.
+기능 개발 수명주기를 오케스트레이션하는 Claude Code 스킬·에이전트 모음. (새 프로젝트면 kickoff →) 요청 접수 → 인터뷰 → 스펙 → 계획 → 테스트 설계(골격 동결) → 멀티 에이전트 구현 → 적대적 검증 → 사용자 검토 → 커밋 → (문제 시) 부검.
 
 스킬과 에이전트는 **프로젝트 지식을 갖지 않는다.** 스택·명령·규칙·커밋 관례는 각 프로젝트의 `CLAUDE.md`(또는 `README`)와 코드베이스에서 읽는다.
 
@@ -9,7 +9,7 @@
 ```
 .claude-plugin/marketplace.json   마켓플레이스 (seongho, diagram-design)
 dev-pipeline/                     플러그인 seongho
-  skills/   dev-pipeline(오케스트레이터) interview spec plan test-design implement verify postmortem git-commit-rules
+  skills/   kickoff dev-pipeline(오케스트레이터) interview spec plan test-design implement verify postmortem git-commit-rules
   agents/   backend-dev frontend-dev test-dev e2e-dev test-runner e2e-runner
   hooks/    hooks.json (SessionStart: 커밋용 세션 ID 준비)
 scripts/validate.sh               릴리스 전 검증
@@ -17,6 +17,7 @@ scripts/validate.sh               릴리스 전 검증
 
 | 스킬 | 역할 |
 |---|---|
+| `kickoff` | 새 프로젝트의 출발점. 제품 인터뷰로 mission·roadmap(v1/나중/제외, `F-N` ID)·tech-stack을 확정해 `docs/product/`에 저장하고 첫 기능 `F-0`(프로젝트 골격)을 안내한다. 다른 스킬에 의존하지 않고 코드를 쓰지 않는다 |
 | `dev-pipeline` | 10단계 오케스트레이터. 직접 코드를 쓰지 않고 위임·취합·사용자 확인만 한다. 사용자가 `/seongho:dev-pipeline`으로 직접 호출한다 |
 | `interview` | 결정 가능한 수준이 될 때까지 한 번에 한 주제씩 인터뷰한다. 구현하지 않는다 |
 | `spec` | 확정된 결정을 다섯 장기 구조(목표·비목표·완료의 정의·인터페이스 계약·엣지 케이스)의 스펙으로 굳힌다. 완료의 정의와 엣지 케이스 항목에 `DoD-N`·`EC-N` ID를 붙인다. 저장 전에 형식 검사 스크립트를 돌린다 |
@@ -66,6 +67,12 @@ scripts/validate.sh               릴리스 전 검증
 
 ## 사용
 
+새 프로젝트라면 먼저 제품 문서를 만든다. 끝나면 로드맵의 `F-0`(프로젝트 골격)부터 각 기능의 "요청 한 줄"을 dev-pipeline 인자로 넣어 진행한다.
+```
+/seongho:kickoff <만들고 싶은 제품 한 줄>
+```
+
+기능 하나를 개발할 때:
 ```
 /seongho:dev-pipeline <구현하려는 기능 한 줄>
 ```
