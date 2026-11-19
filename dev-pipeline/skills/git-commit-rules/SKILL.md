@@ -11,7 +11,7 @@ allowed-tools: Read, Grep, Glob, Bash
 
 # 메시지 규칙
 
-형식, 언어, 이슈 번호 표기는 **프로젝트의 지침 파일(`CLAUDE.md`, 기여 가이드)과 `git log`의 관례**를 따른다. 관례가 없으면 Conventional Commits(`<type>(<scope>): <요약>`)를 쓴다.
+형식, 언어, 이슈 번호 표기는 **프로젝트의 지침 파일(`CLAUDE.md`, 기여 가이드)과 `git log`의 관례**를 따른다. 관례가 없으면 Conventional Commits(`<type>(<scope>): <요약>`) 형식으로 쓰고, 요약과 본문은 한국어로 쓴다. `type`·`scope`와 코드 식별자는 원문 그대로 둔다.
 
 - 변경 목록보다 **변경 이유**를 남긴다. 제목으로 충분하면 본문을 생략한다.
 - 실제로 연결된 이슈가 있을 때만 번호를 적는다. 번호를 만들어 넣지 않는다.
