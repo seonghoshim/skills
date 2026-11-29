@@ -43,7 +43,7 @@ scripts/validate.sh               릴리스 전 검증
 
 ### 플러그인 (권장)
 ```
-/plugin marketplace add tlatjdgh3778/skills
+/plugin marketplace add seonghoshim/skills
 /plugin install seongho@seongho-skills
 ```
 스킬은 `seongho:` 접두사로 호출한다(예: `/seongho:dev-pipeline`). 다른 스킬과 이름이 겹치는 것을 막기 위한 것이며, 스킬끼리의 호출도 같은 이름을 쓴다. 에이전트는 `seongho:backend-dev` 같은 이름으로 보인다. `/plugin`의 Marketplaces에서 auto-update를 켜면 갱신이 자동으로 들어온다. 갱신은 `plugin.json`의 `version`이 올라간 릴리스에서만 보인다.
