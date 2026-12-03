@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation Plan"
+  short_description: "확정 Spec을 실행 가능한 구현 계획과 Task로 연결합니다"
+  default_prompt: "$plan으로 확정 Spec의 구현 계획과 Task를 수립하고, 사용자 승인 후 Plan 문서로 저장해 주세요."

@@ -1,0 +1,60 @@
+openapi: 3.0.0
+info:
+  title: Example Network Discovery API
+  version: 1.0.0
+paths:
+  /discovery/network-scan:
+    post:
+      operationId: startNetworkScan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [network_range]
+              properties:
+                network_range:
+                  type: string
+                  description: Network range to scan.
+      responses:
+        "202":
+          description: Scan request accepted.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [job_id]
+                properties:
+                  job_id:
+                    type: string
+                    description: Identifier for the accepted scan job.
+        "400":
+          description: Network range rejected.
+  /discovery/jobs/{job_id}:
+    get:
+      operationId: getDiscoveryJob
+      parameters:
+        - in: path
+          name: job_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Current scan status and discovered candidates.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, candidates]
+                properties:
+                  status:
+                    type: string
+                    enum: [running, completed, failed]
+                  candidates:
+                    type: array
+                    description: An empty array means the job has no discovered candidates.
+                    items:
+                      type: string
+                      description: Identifier of a discovered candidate.

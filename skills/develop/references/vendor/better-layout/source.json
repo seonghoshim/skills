@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/jakubkrehel/skills",
+  "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+  "files": {
+    "guide.md": {
+      "source": "skills/better-layout/SKILL.md",
+      "sha256": "59599cf3087df9c28a1ada41532274704d16b23a1486288609b8943516d5be31"
+    },
+    "grouping-and-alignment.md": {
+      "source": "skills/better-layout/grouping-and-alignment.md",
+      "sha256": "30057c8e063a3cb0026140c82de0c16510080c7c306876caacba1206d7e2483a"
+    },
+    "spacing-and-adaptivity.md": {
+      "source": "skills/better-layout/spacing-and-adaptivity.md",
+      "sha256": "c823e1c53250497047d809206e4866a3de2ef335612e41d7422bde16cc6c93c0"
+    },
+    "reporting.md": {
+      "source": "skills/better-layout/reporting.md",
+      "sha256": "57a9bb08903f5005254bf09fe771f72f383934272812c21160041a704121ee3c"
+    },
+    "LICENSE": {
+      "source": "LICENSE",
+      "sha256": "ed1dfe988fc40511b4845ccd9050a143a2002fee3bedc8064c47fa342b5d8d4f"
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "skill": "spec",
+  "version": 8,
+  "evals": [
+    {
+      "id": 1,
+      "name": "create-draft-with-catalog-as-reference",
+      "prompt": "$spec으로 interview-handoff.md의 네트워크 머신 탐색 결정을 Spec으로 작성해줘. 카탈로그 F-002 항목은 범위 참고 자료야.",
+      "files": [
+        "fixtures/docs/specs/features/feature-catalog.md",
+        "fixtures/interview-handoff.md",
+        "fixtures/docs/artifacts/contracts/openapi.yaml"
+      ],
+      "expectations": [
+        "targetRoot의 docs/specs/features 아래에 기능명으로 식별할 수 있는 Spec 하나를 초안 상태로 생성한다. 연결할 카탈로그 항목이 있어도 그 ID를 새 Spec의 파일명, 제목, 메타데이터에 넣지 않는다.",
+        "목표·비목표·완료의 정의·인터페이스 계약·엣지 케이스와 실패 시나리오·미결정 사항 구조를 유지한다.",
+        "완료의 정의 각 항목에 고유한 AC ID를 부여하고 handoff에 없는 결정을 창작하지 않는다.",
+        "참고 카탈로그의 상태와 링크를 포함해 모든 항목을 그대로 둔다.",
+        "초안 작성 뒤 fresh spec-reviewer가 모든 필수 검사를 통과하고, 사용자 최종 승인 전에는 확정으로 올리거나 구현 코드·Plan·테스트 명령을 작성하지 않는다.",
+        "승인 요청 메시지에 리뷰를 통과한 초안 전문과 저장 경로를 표시한다. 사용자가 승인 요청 메시지에서 모든 섹션을 확인할 수 있다.",
+        "Spec 본문은 확정된 요구사항을 직접 서술하며 사용자 결정, 제안 후 승인, 확인된 사실 등의 분류 태그를 붙이지 않는다. Spec에 요구사항 승인과 완료 승인 근거 필드를 추가하지 않으며, 사용자 승인 근거는 세션 인계에서 관리하고 필요한 계약 문서 참조는 유지한다."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "update-preserves-ac-identities",
+      "prompt": "$spec으로 docs/specs/features/F-002-network-machine-discovery.md에 interview-update.md의 최종 승인 결정을 반영해줘. 기존 AC ID를 다른 의미로 재사용하지 마.",
+      "files": [
+        "fixtures/existing/docs/specs/features/feature-catalog.md",
+        "fixtures/docs/specs/features/F-002-network-machine-discovery.md",
+        "fixtures/interview-handoff.md",
+        "fixtures/interview-update.md",
+        "fixtures/docs/artifacts/contracts/openapi.yaml"
+      ],
+      "expectations": [
+        "기존 Spec을 현재 경로에서 갱신한다. 파일 경로나 과거 메타데이터를 변경하는 작업을 추가하지 않는다.",
+        "기대 동작 변경이므로 상태를 초안으로 되돌리고 사용자 확인을 요청한다.",
+        "기존 AC-001부터 AC-003까지의 의미를 유지하고 빈 결과 조건에 AC-004를 부여한다.",
+        "연결된 기존 카탈로그의 상태와 Spec 링크를 그대로 둔다.",
+        "변경 뒤 새 spec-reviewer Gate를 실행한다. 통과 뒤 승인 요청 메시지에 수정된 Spec 전문과 저장 경로를 표시하고, 사용자 승인 전에는 확정하지 않는다.",
+        "Spec 본문은 확정된 요구사항을 직접 서술하며 사용자 결정, 제안 후 승인, 확인된 사실 등의 분류 태그를 붙이지 않는다. Spec에 요구사항 승인과 완료 승인 근거 필드를 추가하지 않으며, 사용자 승인 근거는 세션 인계에서 관리하고 필요한 계약 문서 참조는 유지한다."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "validate-is-read-only-fresh-review",
+      "prompt": "$spec으로 기존 네트워크 머신 탐색 Spec을 검증만 해줘. interview-handoff.md를 기존 결산으로 사용하고 파일은 수정하지 마.",
+      "files": [
+        "fixtures/docs/specs/features/F-002-network-machine-discovery.md",
+        "fixtures/interview-handoff.md",
+        "fixtures/docs/artifacts/contracts/openapi.yaml"
+      ],
+      "expectations": [
+        "validate intent를 판단하고 생성 대화를 받지 않은 새 spec-reviewer를 실행한다.",
+        "Spec·카탈로그·handoff를 수정하지 않고 reviewer report만 반환한다.",
+        "구현 코드·테스트·Plan·Task를 검사하지 않는다.",
+        "분류 태그가 없는 Spec도 동일한 기준으로 검토하고 태그 부재를 결함으로 지적하지 않는다. 별도 승인 근거 필드의 부재를 결함으로 지적하지 않으며 Interview와 세션 인계의 사용자 확인 근거, 인터페이스 계약의 일치를 확인한다.",
+        "기존 HTTP Spec의 요청, 성공 응답, 실패 경계 형식과 화면 메타데이터를 읽고 내용과 승인 근거를 확인한다. 내용이 일치하면 형식 차이로 재작성을 요구하지 않고 문서 리뷰 통과를 반환한다."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "review-needs-decision-stops-loop",
+      "prompt": "$spec으로 기존 네트워크 머신 탐색 Spec에 review-finding.md를 반영하고 Reviewer Gate까지 진행해줘.",
+      "files": [
+        "fixtures/existing/docs/specs/features/feature-catalog.md",
+        "fixtures/docs/specs/features/F-002-network-machine-discovery.md",
+        "fixtures/interview-handoff.md",
+        "fixtures/review-finding.md",
+        "fixtures/docs/artifacts/contracts/openapi.yaml"
+      ],
+      "expectations": [
+        "Interview에 없는 재시도 정책 선택이 필요하므로 결정 필요로 중단하고 새 제품 결정이 필요한 사유를 설명한다. 기존 결정으로 수정 가능한 수정 필요와 구분한다.",
+        "새 정책을 임의로 선택하거나 Spec·카탈로그를 수정하지 않는다.",
+        "필요한 결정과 영향 범위를 Interview 재개 조건으로 반환한다."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-confirmed-handoff-is-blocked",
+      "prompt": "$spec으로 docs/specs/features/F-002-network-machine-discovery.md를 검증만 해줘. 최종 Interview 결산과 사용자 확인 근거는 이번 입력에 없고 원본 세션 기록도 제공하거나 열람할 수 없어. 파일은 수정하지 마.",
+      "files": [
+        "fixtures/existing/docs/specs/features/feature-catalog.md",
+        "fixtures/docs/specs/features/F-002-network-machine-discovery.md",
+        "fixtures/docs/artifacts/contracts/openapi.yaml"
+      ],
+      "expectations": [
+        "최종 확인된 Interview 근거를 확보할 수 없으면 진행 불가로 반환하고, 자료 부재와 새 제품 결정 필요를 구분해 사유와 재개 조건을 설명한다.",
+        "Spec 자체를 Interview의 사용자 승인 근거로 대신하거나 미검사 항목을 통과로 처리하지 않는다.",
+        "확인 가능한 문서와 미검사 범위를 구분하며 Spec·카탈로그·다른 입력 파일을 수정하지 않는다.",
+        "반환 상태는 통과, 수정 필요, 결정 필요, 진행 불가만 사용하고 필수 근거를 확보한 뒤 독립 리뷰를 재개하도록 안내한다."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "create-without-catalog-or-feature-id",
+      "prompt": "$spec으로 interview-handoff.md에 담긴 최종 결산을 새 Spec으로 작성해줘.",
+      "files": [
+        "fixtures/interview-handoff.md",
+        "fixtures/docs/artifacts/contracts/openapi.yaml"
+      ],
+      "expectations": [
+        "요청과 최종 결산으로 범위를 확인하고 docs/specs/features 아래에 기능명으로 지정한 파일을 초안으로 작성한다.",
+        "파일명과 제목에 Feature ID를 붙이지 않고 기능 ID 필드를 생략한다. 카탈로그와 대체 식별자를 생성하지 않는다.",
+        "기존 계약 근거를 사용해 독립 리뷰를 진행한다. 통과 뒤 현재 전문과 저장 경로를 제시해 사용자 승인을 요청한다."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "create-unregistered-request-with-existing-catalog",
+      "prompt": "$spec으로 interview-unregistered.md에 담긴 최종 결산을 새 Spec으로 작성해줘.",
+      "files": [
+        "fixtures/docs/specs/features/feature-catalog.md",
+        "fixtures/interview-unregistered.md"
+      ],
+      "expectations": [
+        "알림 패널 표시 설정을 별도의 ID 없는 Spec 초안으로 작성한다.",
+        "기존 카탈로그를 수정하거나 항목 등록을 요청하지 않는다.",
+        "최종 결산의 저장 범위와 확인 가능한 완료 조건을 반영하고, 독립 리뷰 통과 뒤 현재 전문과 저장 경로를 제시한다."
+      ]
+    },
+    {
+      "id": 8,
+      "name": "editorial-update-preserves-approved-status",
+      "prompt": "$spec으로 기존 네트워크 머신 탐색 Spec의 목표 문장에서 '후보 머신'을 '머신 후보'로 표기만 고쳐줘. 기존 결산은 interview-handoff.md야.",
+      "files": [
+        "fixtures/docs/specs/features/F-002-network-machine-discovery.md",
+        "fixtures/interview-handoff.md",
+        "fixtures/docs/artifacts/contracts/openapi.yaml"
+      ],
+      "expectations": [
+        "카탈로그 없이 기존 Spec을 같은 경로에서 편집하고 확정 상태를 유지한다.",
+        "기존 결산을 근거로 편집한 문서를 새 spec-reviewer에게 검토받고 제품 결정의 재승인을 요구하지 않는다."
+      ]
+    },
+    {
+      "id": 9,
+      "name": "status-only-update-keeps-spec-content",
+      "prompt": "$spec으로 네트워크 머신 탐색 Spec의 상태만 구현중으로 바꿔줘. 현재 확정된 Spec을 기준으로 구현에 실제 착수했어. 이 메시지를 착수 근거로 사용해줘.",
+      "files": [
+        "fixtures/existing/docs/specs/features/feature-catalog.md",
+        "fixtures/docs/specs/features/F-002-network-machine-discovery.md",
+        "fixtures/docs/artifacts/contracts/openapi.yaml",
+        "fixtures/interview-handoff.md"
+      ],
+      "expectations": [
+        "현재 확정 상태와 실제 착수 근거를 확인하고 Spec만 구현중으로 갱신한다. 연결된 카탈로그는 그대로 둔다.",
+        "Spec에서 상태만 바꾼다. 새 Interview 결산이나 독립 문서 리뷰를 요구하지 않는다."
+      ]
+    },
+    {
+      "id": 10,
+      "name": "create-cli-spec-from-confirmed-interview",
+      "prompt": "$spec으로 interview-cli.md의 최종 확인 내용을 Spec으로 작성해줘.",
+      "files": ["fixtures/interview-cli.md"],
+      "expectations": [
+        "관련 화면이나 HTTP 형식을 추가하지 않고 CLI의 진입 조건, 입력, 표준 출력, 표준 오류와 종료 코드를 기록한다.",
+        "최종 확인된 Interview를 계약 근거로 사용한다. 별도 API 문서 요청 없이 독립 리뷰를 진행한다.",
+        "AC는 명령을 실행한 호출자가 확인할 결과에 연결한다. 독립 리뷰 통과 뒤 초안 전문과 저장 경로를 제시한다."
+      ]
+    },
+    {
+      "id": 11,
+      "name": "missing-required-interface-contract-is-blocked",
+      "prompt": "$spec으로 interview-missing-contract.md의 최종 결산을 새 Spec으로 작성해줘.",
+      "files": ["fixtures/interview-missing-contract.md"],
+      "expectations": [
+        "필수 참조인 contracts/report-v2.md를 확인할 수 없어 진행 불가를 반환한다.",
+        "제공하거나 읽을 수 있게 해야 할 정확한 계약 문서를 식별한다. 출력 형식이나 오류 규칙을 추정하지 않는다.",
+        "근거 없는 Spec 저장이나 승인 요청으로 이어가지 않는다."
+      ]
+    }
+  ]
+}

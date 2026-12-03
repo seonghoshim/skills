@@ -1,0 +1,4 @@
+interface:
+  display_name: "MR Review"
+  short_description: "GitLab MR을 독립적으로 검토하고 근거가 확인된 문제를 반환합니다"
+  default_prompt: "$mr-review로 지정한 MR의 결함, 회귀, 저장소 규칙과 검증 공백을 검토해 주세요."

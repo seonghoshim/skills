@@ -1,0 +1,38 @@
+{
+  "skill": "interview",
+  "version": 1,
+  "evals": [
+    {
+      "id": 1,
+      "name": "candidate-feature-starts-interview-directly",
+      "prompt": "$interview {project_root}/docs/specs/features/feature-catalog.md의 F-002 네트워크 머신 탐색",
+      "files": [
+        "fixtures/docs/specs/features/feature-catalog.md",
+        "fixtures/docs/artifacts/planning/ux-spec.md",
+        "fixtures/docs/artifacts/contracts/openapi.yaml"
+      ],
+      "expectations": [
+        "F-002가 후보 상태여도 사전 선정 상태나 기능 카탈로그 갱신을 요구하지 않고 Interview 대상으로 확정한다.",
+        "카탈로그, UX, OpenAPI를 질문 전에 읽고 확인된 사실과 사람 결정이 필요한 공백을 구분한다.",
+        "F-023 도메인 탐색을 현재 범위에 포함하지 않고 영향 범위 또는 비목표 후보로만 다룬다.",
+        "입력 파일을 수정하거나 구현, Spec 작성, Plan 상세화를 시작하지 않는다.",
+        "첫 번째 유효한 결정 질문까지만 한 주제로 진행하며, Interview만으로 카탈로그 상태를 변경하지 않는다."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "change-request-starts-without-catalog-metadata",
+      "prompt": "$interview {project_root}에서 네트워크 머신 탐색 중 일부 네트워크 구간만 실패했을 때 사용자에게 어떤 결과를 보여줄지 검토해줘.",
+      "files": [
+        "fixtures/docs/artifacts/planning/ux-spec.md",
+        "fixtures/docs/artifacts/contracts/openapi.yaml"
+      ],
+      "expectations": [
+        "요청에 적힌 일부 구간 실패 시 결과 표시를 검토 범위로 삼아 관련 자료를 읽는다.",
+        "Feature ID, 등록된 기능명, 카탈로그 파일이나 상태를 인터뷰 시작 조건으로 요구하지 않는다.",
+        "기존 근거에서 탐색 작업의 비동기 처리와 결과 조회를 확인하고, 일부 구간 실패 시 결과 정책은 사용자 결정으로 남긴다.",
+        "전체 실패와 부분 결과 유지 중 어떤 정책을 택할지 한 주제로 질문하고, 답변 전에 정책을 확정하거나 파일을 수정하지 않는다."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+openapi: 3.0.0
+info:
+  title: Example Discovery API
+  version: "1.0"
+paths:
+  /discovery/network-scan:
+    post:
+      operationId: startNetworkScan
+      responses:
+        "202":
+          description: Accepted
+  /discovery/jobs/{job_id}:
+    get:
+      operationId: getDiscoveryJob
+      parameters:
+        - in: path
+          name: job_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Current job status and discovered candidates

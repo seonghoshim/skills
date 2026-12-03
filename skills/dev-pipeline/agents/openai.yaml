@@ -1,0 +1,4 @@
+interface:
+  display_name: "개발 파이프라인"
+  short_description: "선택한 기능의 개발 단계를 연결하고 승인·검증·재개를 관리합니다"
+  default_prompt: "$dev-pipeline을 사용해 지정한 기능의 기존 산출물과 승인 상태를 확인하고, 현재 요청 범위에 맞는 단계부터 진행해 주세요."

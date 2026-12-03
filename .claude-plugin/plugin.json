@@ -1,0 +1,9 @@
+{
+  "name": "seongho",
+  "version": "0.7.0",
+  "description": "기능 변경의 요구사항 확인부터 구현과 독립 검증까지 연결하는 Claude Code 플러그인",
+  "repository": "https://github.com/seonghoshim/skills",
+  "author": {
+    "name": "AI SDLC"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Design"
+  short_description: "Spec 기반 테스트 골격이나 기존 테스트의 변경 설계를 작성하고 검토해 사용자 승인 후 개발로 인계합니다"
+  default_prompt: "$test-design으로 확정 Spec 기반 테스트 골격이나 변경 설계와 후속 Test 인계를 작성하고 검토한 뒤, 사용자 승인 후 개발 단계로 인계해 주세요."

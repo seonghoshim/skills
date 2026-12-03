@@ -1,0 +1,4 @@
+interface:
+  display_name: "MR Create"
+  short_description: "Push된 변경으로 GitLab MR을 만들거나 기존 MR을 재사용합니다"
+  default_prompt: "$mr-create로 현재 Push된 변경과 검증 결과를 정리해 지정된 target 브랜치로 MR을 생성해 주세요."

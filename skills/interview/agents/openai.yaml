@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interview"
+  short_description: "개발 착수 전, 요구사항이 결정 가능한 수준이 될 때까지 인터뷰를 강제합니다"
+  default_prompt: "$interview로 요구사항이나 변경 요청의 관련 근거를 검토하고, Spec 작성에 필요한 제품 결정을 확인한 뒤 합의 내용을 최종 확인받아 주세요."

@@ -4,13 +4,13 @@
     "name": "Seongho"
   },
   "metadata": {
-    "description": "Seongho의 개발 파이프라인 스킬과 참고용 외부 플러그인 모음."
+    "description": "SDLC Implementation과 다이어그램 플러그인 모음."
   },
   "plugins": [
     {
       "name": "seongho",
-      "source": "./dev-pipeline",
-      "description": "기능 개발 수명주기를 오케스트레이션하는 스킬과 에이전트 모음.",
+      "source": "./",
+      "description": "기능 변경의 요구사항 확인부터 구현과 독립 검증까지 연결하는 Claude Code 플러그인",
       "category": "development"
     },
     {

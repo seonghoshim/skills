@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec"
+  short_description: "확정된 Interview 결산을 Spec으로 작성·갱신하고 독립 리뷰를 진행합니다"
+  default_prompt: "$spec을 사용해 최종 확인된 Interview 결산을 기능 Spec으로 작성하고 독립 리뷰를 진행해 주세요."
