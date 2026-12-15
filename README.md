@@ -18,12 +18,12 @@ Claude Code에서 신규 기능을 개발하는 플러그인입니다. `kickoff`
 | `test-design` | 테스트 골격이나 변경 설계의 AC 연결을 검사하고 독립 리뷰와 사용자 승인을 받는다. |
 | `develop` | 제품 코드 작성과 테스트 구체화, 자체 검사와 독립 검증 인계를 조율한다. |
 | `spec-check` | 승인된 Spec에 코드와 assertion을 읽기 전용으로 대조한다. |
-| `mr-create` | 요청을 받아 푸시된 GitLab 변경으로 MR을 생성하거나 기존 MR을 재사용한다. |
-| `mr-review` | GitLab MR을 독립 리뷰한다. 코멘트 게시는 사용자 승인 범위를 따른다. |
+| `pr-create` | 요청을 받아 푸시된 변경으로 GitHub PR을 생성하거나 기존 PR을 재사용하고, 이어서 `pr-review`로 리뷰를 게시한다. |
+| `pr-review` | GitHub PR을 독립 리뷰한다. 단독 호출의 코멘트 게시는 사용자 승인 범위를 따른다. |
 | `postmortem` | 당시 기준과 Session 기록으로 원인과 놓친 단계를 찾아 개선안을 저장한다. |
 | `git-commit-rules` | 커밋 메시지 작성과 검토에 사용하며 파이프라인의 Session 기록 방식을 설명한다. |
 
-`frontend-dev`, `backend-dev`, `test-writer`가 작성 역할을 맡습니다. `spec-reviewer`, `test-design-reviewer`, `mr-reviewer`는 독립 리뷰를 맡습니다. 프론트엔드 독립 실행은 `test-web`과 Playwright 기반 `e2e-web`을 사용하고, 다른 러너는 프로젝트의 독립 실행자에 배정합니다.
+`frontend-dev`, `backend-dev`, `test-writer`가 작성 역할을 맡습니다. `spec-reviewer`, `test-design-reviewer`, `pr-reviewer`는 독립 리뷰를 맡습니다. 프론트엔드 독립 실행은 `test-web`과 Playwright 기반 `e2e-web`을 사용하고, 다른 러너는 프로젝트의 독립 실행자에 배정합니다.
 
 ## 설치
 
@@ -55,7 +55,7 @@ Claude Code에서 실행합니다.
 ## 프로젝트가 준비할 것
 
 - 프로젝트 지침이나 README에 빌드, 린트, 타입 검사, 테스트와 E2E의 공식 명령 및 실행 디렉터리를 둡니다. 승인할 Plan에 해당 작업에 필요한 명령, 환경과 Mock 및 실제 연동 범위를 기록합니다.
-- Test Design의 연결 검사에는 Python 3, 파이프라인 커밋의 `SessionStart` 훅에는 Node.js가 필요합니다. `glab`은 GitLab MR을 요청할 때 사용합니다.
-- 최종 승인 후 Session이 붙은 커밋을 만들며, 푸시와 MR은 요청 범위에 맞춰 진행합니다.
+- Test Design의 연결 검사에는 Python 3, 파이프라인 커밋의 `SessionStart` 훅에는 Node.js가 필요합니다. PR 생성과 리뷰에는 인증된 GitHub CLI `gh`가 필요합니다.
+- 최종 승인 후 Session이 붙은 커밋을 만들며, 푸시와 PR은 요청 범위에 맞춰 진행합니다.
 
 [저장소 유지보수 지침](CLAUDE.md)을 따릅니다. 릴리스 전에는 `scripts/validate.sh`로 마켓플레이스, 매니페스트, 스킬과 에이전트를 검증합니다.

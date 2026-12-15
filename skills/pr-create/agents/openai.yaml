@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Create"
+  short_description: "Push된 변경으로 GitHub PR을 만들거나 재사용하고 독립 리뷰를 게시합니다"
+  default_prompt: "$pr-create로 현재 Push된 변경과 검증 결과를 정리해 지정된 base 브랜치로 PR을 생성하고 리뷰를 게시해 주세요."

@@ -15,7 +15,7 @@
 - Test Design의 검사와 독립 리뷰, 현재 설계에 대한 사용자 승인을 확인한 뒤 개발한다. Spec과 Plan 승인은 Test Design 승인을 대체하지 않는다.
 - 제품 코드 및 테스트 작성과 독립 검증을 분리한다. 검증자 배정이나 책임이 바뀌면 파이프라인 7단계, 해당 에이전트와 README를 함께 갱신한다.
 - 파이프라인 단계를 바꾸면 `skills/dev-pipeline/SKILL.md`, 하위 스킬과 참조 문서, README에서 단계 번호를 확인한다.
-- 파이프라인 커밋에는 `session-stamp.mjs`를 사용한다. Session 형식이나 훅 연동을 바꾸면 `git-commit-rules`, `hooks/hooks.json`, 파이프라인 9단계를 함께 갱신한다. 푸시와 MR 제출은 요청 범위를 따른다.
+- 파이프라인 커밋에는 `session-stamp.mjs`를 사용한다. Session 형식이나 훅 연동을 바꾸면 `git-commit-rules`, `hooks/hooks.json`, 파이프라인 9단계를 함께 갱신한다. 푸시와 PR 제출은 요청 범위를 따른다.
 - 플러그인 에이전트가 참조하는 `skills/...` 경로는 설치 루트에서 해석한다. 스킬이나 에이전트를 추가하거나 제거하면 README의 구성도 맞춘다.
 
 ## 릴리스
