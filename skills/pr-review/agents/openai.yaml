@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Review"
+  short_description: "GitHub PR을 독립적으로 검토하고 근거가 확인된 문제를 반환합니다"
+  default_prompt: "$pr-review로 지정한 PR의 결함, 회귀, 저장소 규칙과 검증 공백을 검토해 주세요."
